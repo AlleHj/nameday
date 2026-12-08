@@ -1,0 +1,102 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Välj API-leverantör för namnsdagar",
+        "description": "Välj ett namn för integrationen och vilket öppet namnsdags-API som ska användas. I nästa steg kan du granska eller anpassa Bas-URL och övriga inställningar.",
+        "data": {
+          "name": "Namn",
+          "api_provider": "API-leverantör"
+        },
+        "data_description": {
+          "name": "Visningsnamn för integrationsinstansen.",
+          "api_provider": "Välj Svenska Dagar API (officiell svensk almanacka) eller Abalin Nameday API (stöd för flera länder)."
+        }
+      },
+      "connection": {
+        "title": "Konfigurera API-anslutning",
+        "description": "Ange anslutningsuppgifter, text för namnsdagsfria dagar samt uppdateringsintervall.",
+        "data": {
+          "base_url": "Bas-URL",
+          "country": "Landskod",
+          "api_key": "API-nyckel (valfri)",
+          "empty_text": "Text vid namnsdagsfri dag",
+          "update_interval_hours": "Uppdateringsintervall (timmar)"
+        },
+        "data_description": {
+          "base_url": "Bas-URL till det valda API:et (ingen hårdkodad låsning – kan pekas mot egen proxy eller spegel).",
+          "country": "Tvåbokstavig landskod som används av Abalin (t.ex. 'se' för Sverige).",
+          "api_key": "Valfri Bearer-token som skickas i Authorization-headern om du använder en skyddad proxy.",
+          "empty_text": "Värde som visas på dagar som saknar namnsdag (t.ex. nyårsdagen eller juldagen).",
+          "update_interval_hours": "Hur ofta API:et pollas utöver den automatiska midnattsuppdateringen."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Kunde inte ansluta till namnsdags-API:et. Kontrollera Bas-URL och nätverksanslutning.",
+      "invalid_response": "API:et svarade, men JSON-formatet eller landskoden var ogiltig.",
+      "invalid_url": "Ange en giltig Bas-URL som börjar med http:// eller https://.",
+      "unknown": "Ett oväntat fel inträffade vid verifiering mot API:et."
+    },
+    "abort": {
+      "already_configured": "Den här API-konfigurationen för namnsdagar är redan tillagd."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Välj API-leverantör för namnsdagar",
+        "description": "Välj vilket öppet namnsdags-API som ska användas och gå vidare för att redigera URL och parametrar.",
+        "data": {
+          "api_provider": "API-leverantör"
+        },
+        "data_description": {
+          "api_provider": "Välj Svenska Dagar API eller Abalin Nameday API."
+        }
+      },
+      "connection": {
+        "title": "Uppdatera API-inställningar",
+        "description": "Anpassa API:ets Bas-URL, landskod, valfri API-nyckel, text vid namnsdagsfri dag samt uppdateringsintervall.",
+        "data": {
+          "base_url": "Bas-URL",
+          "country": "Landskod",
+          "api_key": "API-nyckel (valfri)",
+          "empty_text": "Text vid namnsdagsfri dag",
+          "update_interval_hours": "Uppdateringsintervall (timmar)"
+        },
+        "data_description": {
+          "base_url": "Bas-URL till det valda API:et.",
+          "country": "Tvåbokstavig landskod som används av Abalin (t.ex. 'se').",
+          "api_key": "Valfri Bearer-token som skickas i Authorization-headern.",
+          "empty_text": "Värde som visas på dagar som saknar namnsdag.",
+          "update_interval_hours": "Pollningsintervall i timmar (1–24)."
+        }
+      }
+    },
+    "error": {
+      "already_configured": "En annan post använder redan denna kombination av API-leverantör, landskod och Bas-URL.",
+      "cannot_connect": "Kunde inte ansluta till namnsdags-API:et. Kontrollera Bas-URL och nätverksanslutning.",
+      "invalid_response": "API:et svarade, men JSON-formatet eller landskoden var ogiltig.",
+      "invalid_url": "Ange en giltig Bas-URL som börjar med http:// eller https://.",
+      "unknown": "Ett oväntat fel inträffade vid verifiering mot API:et."
+    }
+  },
+  "selector": {
+    "api_provider": {
+      "options": {
+        "svenska_dagar": "Svenska Dagar API (sholiday.faboul.se)",
+        "abalin": "Abalin Nameday API (nameday.abalin.net)"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "today": {
+        "name": "Dagens namnsdag"
+      },
+      "tomorrow": {
+        "name": "Morgondagens namnsdag"
+      }
+    }
+  }
+}
