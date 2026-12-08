@@ -1,0 +1,102 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Select nameday API provider",
+        "description": "Choose a name for the integration and which open nameday API format to use. In the next step you can review or customize the API URL and parameters.",
+        "data": {
+          "name": "Name",
+          "api_provider": "API provider"
+        },
+        "data_description": {
+          "name": "Display name for the integration instance.",
+          "api_provider": "Select Svenska Dagar API (official Swedish calendar) or Abalin Nameday API (multi-country)."
+        }
+      },
+      "connection": {
+        "title": "Configure API connection",
+        "description": "Configure connection settings, fallback text for days without a nameday, and polling interval.",
+        "data": {
+          "base_url": "Base URL",
+          "country": "Country code",
+          "api_key": "API key (optional)",
+          "empty_text": "Text when no nameday exists",
+          "update_interval_hours": "Update interval (hours)"
+        },
+        "data_description": {
+          "base_url": "Base URL for the selected API (no hardcoded lock-in; you may point this to your own proxy or mirror).",
+          "country": "Two-letter country code used by Abalin (e.g. 'se' for Sweden).",
+          "api_key": "Optional Bearer token sent in the Authorization header if you use a protected proxy or custom endpoint.",
+          "empty_text": "Displayed value on days without any nameday (e.g. New Year's Day or Christmas Day).",
+          "update_interval_hours": "How often the API is polled in addition to the automatic midnight refresh."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to the nameday API. Please verify the URL and network connection.",
+      "invalid_response": "The API responded, but the JSON format or country code was invalid.",
+      "invalid_url": "Please enter a valid HTTP or HTTPS base URL.",
+      "unknown": "An unexpected error occurred while verifying the API."
+    },
+    "abort": {
+      "already_configured": "This nameday API configuration is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Select nameday API provider",
+        "description": "Choose which open nameday API format to use. Proceed to edit the URL and parameters.",
+        "data": {
+          "api_provider": "API provider"
+        },
+        "data_description": {
+          "api_provider": "Select Svenska Dagar API or Abalin Nameday API."
+        }
+      },
+      "connection": {
+        "title": "Update API settings",
+        "description": "Adjust the API base URL, country code, optional API key, fallback text, and polling interval.",
+        "data": {
+          "base_url": "Base URL",
+          "country": "Country code",
+          "api_key": "API key (optional)",
+          "empty_text": "Text when no nameday exists",
+          "update_interval_hours": "Update interval (hours)"
+        },
+        "data_description": {
+          "base_url": "Base URL for the selected API.",
+          "country": "Two-letter country code used by Abalin (e.g. 'se').",
+          "api_key": "Optional Bearer token sent in the Authorization header.",
+          "empty_text": "Displayed value on days without any nameday.",
+          "update_interval_hours": "Polling interval in hours (1–24)."
+        }
+      }
+    },
+    "error": {
+      "already_configured": "Another entry already uses this API provider, country, and base URL.",
+      "cannot_connect": "Failed to connect to the nameday API. Please verify the URL and network connection.",
+      "invalid_response": "The API responded, but the JSON format or country code was invalid.",
+      "invalid_url": "Please enter a valid HTTP or HTTPS base URL.",
+      "unknown": "An unexpected error occurred while verifying the API."
+    }
+  },
+  "selector": {
+    "api_provider": {
+      "options": {
+        "svenska_dagar": "Svenska Dagar API (sholiday.faboul.se)",
+        "abalin": "Abalin Nameday API (nameday.abalin.net)"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "today": {
+        "name": "Today's nameday"
+      },
+      "tomorrow": {
+        "name": "Tomorrow's nameday"
+      }
+    }
+  }
+}
